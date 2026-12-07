@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
         <div class="logo">
             <a href="index.html">CCCS 101 Portfolio</a>
@@ -18,12 +18,14 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
+                <li><a href="domains.html">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
                 <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
         <section class="hero-section">
             <h1>Contact Me</h1>
             <p class="subtitle">Get in Touch</p>
@@ -34,15 +36,44 @@
             <h2>My Contact Information</h2>
             <article class="card">
                 <h3>Contact Information</h3>
-                <p>Email: scgarcia@my.cspc.edu.ph</p>
+                <p>
+                    Email:
+                    <a href="mailto:scgarcia@my.cspc.edu.ph">scgarcia@my.cspc.edu.ph</a>
+                </p>
                 <p>School: Camarines Sur Polytechnic Colleges</p>
                 <p>Course: Bachelor of Science in Computer Science</p>
             </article>
         </section>
+
+        <section class="project-group">
+            <h2>Send Me a Message</h2>
+
+            <form action="https://formsubmit.co/scgarcia@my.cspc.edu.ph" method="POST">
+                <div>
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+
+                <div>
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+
+                <div>
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+
+                <input type="hidden" name="_subject" value="New Message from My CCCS 101 Portfolio">
+                <input type="hidden" name="_template" value="table">
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Schenly Gwyneth Celestial Garcia | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+        <p>&copy; 2026 Schenly Gwyneth C. Garcia | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
         <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
     </footer>
 </body>

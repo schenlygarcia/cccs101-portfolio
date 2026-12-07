@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="site-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+        <header class="site-header">
         <div class="logo">
             <a href="index.html">CCCS 101 Portfolio</a>
         </div>
@@ -16,12 +17,14 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+                <li><a href="domains.html">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
         <section class="hero-section">
             <h1>Laboratory Projects</h1>
             <p class="subtitle">Selected artifacts from CCCS 101: Introduction to Computing</p>
@@ -31,12 +34,197 @@
             <h2>Computational Thinking</h2>
             <div class="cards-grid">
                 <article class="card">
-                    <h3>Payroll Computation Flowchart</h3>
-                    <p>An ISO-standard flowchart and matching pseudocode that compute gross pay, deductions, and net pay for an employee.</p>
+                    <h3>Municipal Smart Water Tariff Billing System</h3>
+                    <p class="artifact-meta">Source: Learning Task 2 - Problem Set 1 | Type: Algorithm and Flowchart | Skills: Decomposition, conditionals, and computation</p>
+                    <figure>
+                        <img src="assets/images/water-billing-flowchart.png" alt="Flowchart showing the steps for calculating a water bill" width="800" height="600">
+                        <figcaption>
+                            Water billing algorithm flowchart from my Learning Task 2 portfolio.
+                        </figcaption>
+                    </figure>
+                    <h4>Pseudocode</h4>
+                    <pre><code>ALGORITHM CalculateWaterBill
+BEGIN
+    PROMPT "Enter Water Consumption (m³): "
+    INPUT consumption
+
+    PROMPT "Enter Age: "
+    INPUT age
+
+    SET base_fee &lt;- 120.00
+    SET surcharge &lt;- 35.00
+
+    IF age &gt;= 60 THEN
+        SET is_senior &lt;- TRUE
+        SET discount &lt;- 0.05
+    ELSE
+        SET is_senior &lt;- FALSE
+        SET discount &lt;- 0.00
+    ENDIF
+
+    IF consumption &lt;= 10 THEN
+        SET volumetric_charges &lt;- 0.00
+    ELSEIF consumption &lt;= 20 THEN
+        SET volumetric_charges &lt;- (consumption - 10) * 18.50
+    ELSEIF consumption &lt;= 35 THEN
+        SET volumetric_charges &lt;- (10 * 18.50) + ((consumption - 20) * 24.00)
+    ELSE
+        SET volumetric_charges &lt;- (10 * 18.50) + (15 * 24.00) + ((consumption - 35) * 32.00)
+    ENDIF
+
+    SET consumption_bill &lt;- base_fee + volumetric_charges
+    SET discount_amount &lt;- consumption_bill * discount
+    SET subtotal &lt;- consumption_bill - discount_amount
+    SET total &lt;- subtotal + surcharge
+
+    DISPLAY "--- WATER BILLING SUMMARY ---"
+    DISPLAY "Water Consumption: ", consumption, " m³"
+    DISPLAY "Volumetric Charge: PHP ", volumetric_charges
+    DISPLAY "Discount: PHP ", discount_amount
+    DISPLAY "Base Fee: PHP ", base_fee
+    DISPLAY "Surcharge: PHP ", surcharge
+    DISPLAY "Subtotal: PHP ", subtotal
+    DISPLAY "Total Amount Payable: PHP ", total
+END</code></pre>
+
+                    <p><strong>What I did:</strong> I created an algorithm that calculates a customer's water bill based on water consumption, age, applicable charges, and discounts.</p>
+                    <p><strong>What I learned:</strong> I learned how conditional statements help an algorithm choose the correct computation based on different input values.</p>
                 </article>
+
                 <article class="card">
-                    <h3>ATM Withdrawal Algorithm</h3>
-                    <p>A decision-heavy flowchart that validates a PIN, checks the balance, and dispenses cash only when every condition passes.</p>
+                    <h3>Academic Standing and Latin Honors Eligibility Checker</h3>
+                    
+                    <p class="artifact-meta">Source: Learning Task 2 - Problem Set 2 | Type: Pseudocode and Flowchart | Skills: Nested conditionals and decision-making</p>
+
+                    <figure>
+                        <img src="assets/images/academic-standing-flowchart.png" alt="Flowchart showing the decision process for determining academic standing and Latin honors eligibility" width="800" height="600">
+                        <figcaption>
+                            Academic standing and Latin honors eligibility
+                        </figcaption>
+                    </figure>
+                    <h4>Pseudocode</h4>
+                    <pre><code>ALGORITHM CheckAcademicStanding
+BEGIN
+    PROMPT "Enter student name: "
+    INPUT student_name
+
+    PROMPT "Enter GWA: "
+    INPUT gwa
+
+    PROMPT "Enter total credit units: "
+    INPUT credit_units
+
+    PROMPT "Enter number of failing grades: "
+    INPUT failing_count
+
+    PROMPT "Has disciplinary violation? (True/False): "
+    INPUT violation_input
+
+    SET has_violation &lt;- violation_input = "true"
+
+    IF gwa &gt; 3.00 THEN
+        SET standing &lt;- "Disqualified / Non-Graduating"
+    ELSE
+        IF failing_count &gt; 0 THEN
+            SET standing &lt;- "Disqualified / Non-Graduating"
+        ELSE
+            IF has_violation = TRUE THEN
+                SET standing &lt;- "Regular Graduation"
+            ELSE
+                IF gwa &lt;= 1.20 THEN
+                    SET standing &lt;- "Summa Cum Laude"
+                ELSE
+                    IF gwa &lt;= 1.45 THEN
+                        SET standing &lt;- "Magna Cum Laude"
+                    ELSE
+                        IF gwa &lt;= 1.75 THEN
+                            SET standing &lt;- "Cum Laude"
+                        ELSE
+                            IF gwa &lt;= 2.00 THEN
+                                SET standing &lt;- "Academic Distinction"
+                            ELSE
+                                SET standing &lt;- "Regular Graduation"
+                            ENDIF
+                        ENDIF
+                    ENDIF
+                ENDIF
+            ENDIF
+        ENDIF
+    ENDIF
+
+    DISPLAY "Student Name: ", student_name
+    DISPLAY "General Weighted Average: ", gwa
+    DISPLAY "Total Credit Units: ", credit_units
+    DISPLAY "Failing Grades: ", failing_count
+    DISPLAY "Disciplinary Violation: ", has_violation
+    DISPLAY "Academic Standing: ", standing
+END</code></pre>
+
+
+                    <p><strong>What I did:</strong> I designed an algorithm that checks a student's GWA, failing grades, and disciplinary record to determine the academic standing.</p>
+                    <p><strong>What I learned:</strong> I learned how nested conditional statements can handle several requirements before reaching a final decision.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Bicol River Flood Alert and Siren Escalation</h3>
+                    
+                    <p class="artifact-meta">Source: Learning Task 2 - Problem Set 3 | Type: Pseudocode and Flowchart | Skills: Loops, accumulators, and conditional statements</p>
+
+                    <figure>
+                        <img src="assets/images/flood-alert-flowchart.png" alt="Flowchart showing a 12-hour flood monitoring process with water level conditions and warning actions." width="800" height="600">
+                        <figcaption>
+                            Flood monitoring and warning system flowchart.
+                        </figcaption>
+                    </figure>
+                    <h4>Pseudocode</h4>
+                    <pre><code>ALGORITHM FloodAlertAndSirenEscalation
+BEGIN
+    SET peak_level &lt;- 0
+    SET total_level &lt;- 0
+    SET critical_hours &lt;- 0
+
+    FOR hour &lt;- 1 TO 12 DO
+        PROMPT "Enter water level for hour ", hour, " (m): "
+        INPUT water_level
+
+        SET total_level &lt;- total_level + water_level
+
+        IF water_level &gt; peak_level THEN
+            SET peak_level &lt;- water_level
+        ENDIF
+
+        IF water_level &lt; 3.0 THEN
+            SET status &lt;- "STATUS: NORMAL (Green Light)"
+        ELSE
+            IF water_level &lt; 5.0 THEN
+                SET status &lt;- "STATUS: ALERT (Yellow Light)"
+                DISPLAY "Log hourly rise rate."
+            ELSE
+                IF water_level &lt; 7.0 THEN
+                    SET status &lt;- "STATUS: PRE-EVACUATION (Orange Light)"
+                    DISPLAY "Sound pulsed warning siren."
+                ELSE
+                    SET status &lt;- "STATUS: CRITICAL EVACUATION (Red Light)"
+                    DISPLAY "Trigger continuous siren."
+                    DISPLAY "Send SMS emergency broadcast to disaster coordinators."
+                    SET critical_hours &lt;- critical_hours + 1
+                ENDIF
+            ENDIF
+        ENDIF
+
+        DISPLAY status
+    ENDFOR
+
+    SET average_level &lt;- total_level / 12
+
+    DISPLAY "--- FLOOD MONITORING SUMMARY ---"
+    DISPLAY "Peak Water Level: ", peak_level, " m"
+    DISPLAY "Average Water Level: ", average_level, " m"
+    DISPLAY "Total Critical Hours: ", critical_hours
+END</code></pre>
+
+                    <p><strong>What I did:</strong> I created an algorithm that checks water level readings for 12 hours and assigns a flood status based on the given conditions.</p>
+                    <p><strong>What I learned:</strong> I learned how loops, accumulators, and conditions can work together to process repeated readings and summarize results.</p>
                 </article>
             </div>
         </section>
@@ -45,33 +233,294 @@
             <h2>Computer Systems &amp; CLI</h2>
             <div class="cards-grid">
                 <article class="card">
-                    <h3>Number Systems Worksheet</h3>
-                    <p>Step-by-step conversions between binary, decimal, and hexadecimal, including two's complement signed values.</p>
+                    <h3>Number Systems and Data Representation</h3>
+                    
+                    <p class="artifact-meta">Source: Learning Task 3 - Problem Set A | Type: Written solutions | Skills: Number conversion, two's complement, and signed arithmetic</p>
+
+                    <figure>
+                        <pre><code>NUMBER SYSTEMS PRACTICE
+
+1. Decimal 2026
+   Binary: 11111101010
+   Octal: 3752
+   Hexadecimal: 7EA
+
+2. Hexadecimal B8E to Decimal
+   Answer: 2958
+
+3. Binary 10111001011 to Decimal
+   Answer: 1483
+
+4. 8-bit Two's Complement of -85
+   Answer: 10101011
+
+5. Signed Arithmetic
+   +45 + (-78)
+   Binary: 11011111
+   Hexadecimal: DF
+   Decimal Result: -33
+
+6. Overflow Checking
+   +105 + (+68)
+   8-bit Result: 10101101
+   Mathematical Result: +173
+   Interpreted Signed Result: -83
+   Carry In: 1
+   Carry Out: 0
+   Overflow: 1
+                        </code></pre>
+                        <figcaption>
+                            Selected answers from my number conversion and arithmetic exercises.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> I solved problems involving decimal, binary, octal, and hexadecimal conversions. I also worked on two's complement, signed arithmetic, and overflow checking.</p>
+                    <p><strong>What I learned:</strong> I learned how computers represent positive and negative numbers using binary. I also understood why checking overflow is important when working with 8-bit values.</p>
                 </article>
+
                 <article class="card">
-                    <h3>Linux File Management Log</h3>
-                    <p>A terminal session that builds a directory tree with <code>mkdir</code>, <code>cd</code>, <code>cp</code>, and <code>mv</code> using absolute and relative paths.</p>
+                    <h3>Storage Computation and Command-Line Operations</h3>
+                    
+                    <p class="artifact-meta">Source: Learning Task 3 - Problem Sets B and C | Type: Written solutions and command examples | Skills: Storage calculation, file paths, permissions, and CLI</p>
+
+                    <figure>
+                        <pre><code>STORAGE COMPUTATION
+
+1. Storage Conversion
+   4,294,967,296 bytes
+   = 4.294967296 GB
+   = 4 GiB
+
+2. Photo Storage
+   Resolution: 4096 x 2160
+   Color Depth: 24-bit RGB
+   Size: 26,542,080 bytes
+   = 26.54208 MB
+   = 25.3125 MiB
+
+   32 GiB SD Card:
+   Capacity: 1,294 full photos
+
+3. Audio Storage
+   Duration: 24 hours
+   Sampling Rate: 48 kHz
+   Bit Depth: 16 bits
+   Channels: 1 (Mono)
+
+   Total Storage:
+   8,294,400,000 bytes
+   = 7.72476 GiB
+
+
+OPERATING SYSTEM PATHS
+
+Absolute Path:
+/etc/nginx/config.json
+
+Relative Path:
+../../../datasets/raw/train.csv
+
+
+OCTAL FILE PERMISSIONS
+
+Permission Code: 640
+
+Owner: Read and Write
+Group: Read only
+Others: No access
+
+Command:
+chmod 640 secret_keys.env
+
+
+CLI PIPELINE
+
+ls -la /var/log | grep -i "error" | sort >> ~/incident_summary.txt
+                        </code></pre>
+                        <figcaption>
+                            Selected storage calculations, file path answers, permission settings, and command-line pipeline from Learning Task 3.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> I calculated storage requirements for different types of digital files. I also answered exercises about absolute and relative paths, octal file permissions, and command-line pipelines.</p>
+                    <p><strong>What I learned:</strong> I learned how to calculate storage sizes using different units and how to work with file paths and terminal commands. I also understood how file permissions control access to files.</p>
                 </article>
+
             </div>
         </section>
 
         <section id="networking-security" class="project-group">
             <h2>Networks &amp; Security</h2>
+            <p class="subtitle">
+                Practice activities for understanding basic networking and cybersecurity concepts.
+            </p>
+
             <div class="cards-grid">
                 <article class="card">
-                    <h3>DNS Resolution Trace</h3>
-                    <p>A labeled walkthrough of how a browser resolves a domain name through the resolver, root, TLD, and authoritative servers.</p>
+                    <h3>DNS Lookup Practice</h3>
+
+                    <p class="artifact-meta">Source: Self-Practice Exercise | Type: Practice | Skills: DNS lookup and interpreting results </p>
+
+                    <figure>
+                        <pre><code>Command:
+nslookup example.com
+
+Result:
+- DNS lookup successful
+- 2 IPv4 addresses returned
+- 2 IPv6 addresses returned
+- Non-authoritative response received
+                        </code></pre>
+                        <figcaption>
+                            DNS lookup results using the nslookup command.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> I used the nslookup command to check the DNS records of example.com. I observed the returned IPv4 and IPv6 addresses and checked whether the lookup was successful.</p>
+                    <p><strong>What I learned:</strong> I learned that DNS translates domain names into IP addresses. I also learned how to use nslookup to check DNS information through the command line.</p>
                 </article>
+
                 <article class="card">
                     <h3>Home Network Security Audit</h3>
-                    <p>A checklist applying the CIA triad and defense-in-depth to a typical home Wi-Fi network.</p>
+                    
+                    <p class="artifact-meta">Source: Self-Assessment Exercise | Type: Practice | Skills: Network security awareness and risk assessment</p>
+
+                    <figure>
+                        <pre><code>Home Network Security Audit Summary:
+
+Yes: 6
+No: 0
+Not Sure: 2
+
+Areas Checked:
+- Home Wi-Fi is protected by a password - Yes
+- Default router administrator password is changed - Yes
+- Router firmware is updated - Not sure
+- Connected devices are updated - Yes
+- Firewall protection is enabled - Yes
+- MFA is enabled on important accounts - Yes
+- Suspicious links and messages are checked - Not sure
+- Important files have backup copies - Yes
+                    </code></pre>
+                        <figcaption>
+                            Summary of my home network security self-assessment.
+                        </figcaption>
+                    </figure>
+
+                    <p><strong>What I did:</strong> I answered a home network security checklist based on the security practices used in our home network. I reviewed the results and identified the areas that still need checking.</p>
+                    <p><strong>What I learned:</strong> I learned that securing a home network involves using strong passwords, keeping devices updated, enabling firewall protection, and using multi-factor authentication. I also learned that I should check uncertain security settings instead of assuming that they are already safe.</p>
                 </article>
+
             </div>
         </section>
+
+        
+
+<section id="web-development" class="project-group">
+    <h2>Web Development</h2>
+    <p class="subtitle">These screenshots show the changes I made to my student portfolio website using HTML and CSS.</p>
+
+    <div class="cards-grid">
+
+        <div class="card">
+            <h3>Home Page</h3>
+            <p class="artifact-meta">Source: CCCS 101 Final Project | Type: Website Development | Skills: HTML and CSS</p>
+            <figure>
+                <img src="assets/images/home-before.png" alt="Home page before the improvements." width="800" height="600">
+                <figcaption>Before: Original Home page.</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/images/home-after.png" alt="Updated Home page showing the new layout and learning areas." width="800" height="600">
+                <figcaption>After: Updated Home page.</figcaption>
+            </figure>
+        </div>
+
+        <div class="card">
+            <h3>About Page</h3>
+            <p class="artifact-meta">Source: CCCS 101 Final Project | Type: Website Development | Skills: HTML and CSS</p>
+            <figure>
+                <img src="assets/images/about-before.png" alt="About page before the improvements." width="800" height="600">
+                <figcaption>Before: Original About page.</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/images/about-after.png" alt="Updated About page showing academic journey, skills, interests, and goals." width="800" height="600">
+                <figcaption>After: Updated About page.</figcaption>
+            </figure>
+        </div>
+
+        <div class="card">
+            <h3>Projects Page</h3>
+            <p class="artifact-meta">Source: CCCS 101 Final Project | Type: Website Development | Skills: HTML and CSS</p>
+            <figure>
+                <img src="assets/images/projects-before.png" alt="Original Projects page before the improvements." width="800" height="600">
+                <figcaption>Before: Original Projects page.</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/images/projects-after-1.png" alt="First part of the updated Projects page showing Computational Thinking activities." width="800" height="600">
+                <figcaption>After – Part 1: Computational Thinking.</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/images/projects-after-2.png" alt="Second part of the updated Projects page showing Computer Systems and CLI activities." width="800" height="600">
+                <figcaption>After – Part 2: Computer Systems, CLI, Networking, and Security.</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/images/projects-after-3.png" alt="Third part of the updated Projects page showing Networking and Security activities." width="800" height="600">
+                <figcaption>After – Part 3: Web Development.</figcaption>
+            </figure>
+        </div>
+
+        <div class="card">
+            <h3>Domains Page</h3>
+            <p class="artifact-meta">Source: CCCS 101 Final Project | Type: Website Development | Skills: HTML and CSS</p>
+            <figure>
+                <img src="assets/images/domains-after.png" alt="Updated Domains page showing computing fields, emerging technology, and local technology needs." width="800" height="600">
+                <figcaption>After: Completed Domains page.</figcaption>
+            </figure>
+        </div>
+
+        <div class="card">
+            <h3>Reflections Page</h3>
+            <p class="artifact-meta">Source: CCCS 101 Final Project | Type: Website Development | Skills: HTML and CSS</p>
+            <figure>
+                <img src="assets/images/reflections-after.png" alt="Updated Reflections page showing personal reflections and digital citizenship commitments." width="800" height="600">
+                <figcaption>After: Completed Reflections page.</figcaption>
+            </figure>
+        </div>
+
+        <div class="card">
+            <h3>Contact Page</h3>
+            <p class="artifact-meta">Source: CCCS 101 Final Project | Type: Website Development | Skills: HTML and CSS</p>
+            <figure>
+                <img src="assets/images/contact-before.png" alt="Original Contact page before the improvements." width="800" height="600">
+                <figcaption>Before: Original Contact page.</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/images/contact-after.png" alt="Updated Contact page showing contact information and a message form." width="800" height="600">
+                <figcaption>After: Updated Contact page.</figcaption>
+            </figure>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+        <h3>What I Did</h3>
+        <p>
+            I improved my student portfolio website by updating its six pages: Home, About, Projects, Domains, Reflections, and Contact. I used HTML and CSS to organize the content, improve the layout, and make the pages easier to use.
+        </p>
+
+        <h3>What I Learned</h3>
+        <p>
+            I learned that creating a website takes time, patience, and practice. I also learned how HTML and CSS work together to build and improve web pages. Through this project, I became more familiar with website development.
+        </p>
+    </div>
+</section>
+
+
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+        <p>&copy; 2026 Schenly Gwyneth C. Garcia | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
         <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
     </footer>
 </body>
