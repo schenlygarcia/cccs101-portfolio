@@ -1,0 +1,11 @@
+92501db (HEAD -> main, origin/main) feat: add contact page metadata
+5eb4c15 feat: add reflections page metadata
+f93656d feat: add domains page metadata
+aaf566c feat: add projects page metadata
+afa5d49 feat: add about page metadata
+7b0127e feat: update portfolio homepage
+30b8300 feat: improve home page metadata
+4a8d6b9 feat: clarify flood warning communication
+eb0ed93 feat: expand project artifact explanations
+1566c37 docs: update portfolio README and project links
+f05a886 (tag: v1.0) Update final portfolio pages and assets
