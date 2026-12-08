@@ -1,12 +1,12 @@
-# **CCCS 101 E-Portfolio**
+# CCCS 101 E-Portfolio
 
-**Student:** Schenly Gwyneth Celestial Garcia
+**Student:** Schenly Gwyneth C. Garcia
 
 **Section:** BSCS 1B
 
-**GitHub Repository:** [Add your GitHub repository URL here]
+**GitHub Repository:** https://github.com/schenlygarcia/cccs101-portfolio
 
-**Live Site:** [Add your GitHub Pages URL here]
+**Live Site:** https://schenlygarcia.github.io/cccs101-portfolio/
 
 ---
 ## Pages
