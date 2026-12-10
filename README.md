@@ -8,6 +8,8 @@
 
 **Live Site:** https://schenlygarcia.github.io/cccs101-portfolio/
 
+**YouTube Video Demonstration:** https://youtu.be/n4XGI9oQOH4?si=iVw0h-O61QeXb2K3
+
 ---
 ## Pages
 
